@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="form-container">
+    <h2 style="text-align: center;">Registration Form</h2>
+    <form action="/submit" method="post" id="regForm">
+        <div class="form-label">
+        <label for="Name">Name</label>
+        <label for="Age">Age</label>
+        <label for="Mobile">Mobile No.</label>
+        </div>
+
+        <div class="form-input">
+        <input type="text" id="Name" name="name" minlength="3" required>
+        <select id="Age" name="age" required>
+            <option value="" selected disabled>Select</option>
+        </select>
+        <input type="text" id="Mobile" name="mobile" minlength="10" maxlength="10" required >
+        </div>
+
+        <div class="form-label">
+            <label for="Location">Location</label>
+            <label for="City">City</label>
+            <label for="Gender">Gender</label>
+        </div>
+
+        <div class="form-input">
+            <input type="text" id="Location" name="location" minlength="2" required >
+            <input type="text" id="City" name="city"  minlength="2" required>
+            <div class="radio">
+                <div class="gender">
+                <input type="radio" name="gender" id="Male" value="Male" required> 
+                <label for="Male">Male</label>
+                </div>
+                <div class="gender">
+                <input type="radio" name="gender" id="Female" value="Female"> 
+                <label for="Female">Female</label>
+                </div>
+                <div class="gender">
+                <input type="radio" name="gender" id="Other" value="Other"> 
+                <label for="Other">Other</label>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="controller">    
+        <button type="submit">Submit</button>
+        <button type="reset">Clear</button>
+        </div>
+    </form>
+    <script>
+        const ageSelect= document.getElementById("Age");
+            for(let i=1;i<=100;i++){
+                const option = document.createElement("option");
+                option.value=i;
+                option.textContent=i;
+                ageSelect.appendChild(option);
+            }
+            document.getElementById("regForm").addEventListener("submit",function(e){
+                e.preventDefault();
+                if(!validateForm()){
+                    return ;
+                }
+                const formData ={
+                    name : document.getElementById("Name").value.trim(),
+                    age : document.getElementById("Age").value.trim(),
+                    mobile : document.getElementById("Mobile").value.trim(),
+                    location : document.getElementById("Location").value.trim(),
+                    city : document.getElementById("City").value.trim(),
+                    gender: document.querySelector('input[name="gender"]:checked')?.value
+                };
+                fetch('/submit',{
+                    method:'POST',
+                    headers:{
+                        'Content-Type':'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                })
+                .then(async response=>{
+                    if(!response.ok){
+                        const errorData = await response.json();
+                        let message = "Please Fix the following: \n";
+                        for(let field in errorData){
+                            message += ` - ${errorData[field]}\n`;
+                        }
+                        alert(message);
+                    }else{
+                        alert("Registration Successful!");
+                        document.getElementById("regForm").reset();
+                    }
+                })
+                .catch(err=>{
+                    alert("An error occurred . Please Try Again. ");
+                    console.err(err);
+                })
+            })
+        function validateForm(){
+            const form = document.getElementById("regForm");
+            if(!form.checkValidity()){
+                form.reportValidity();
+                return false;
+            }
+         const name = document.getElementById("Name").value.trim();
+            const mobile = document.getElementById("Mobile").value.trim();
+            const location = document.getElementById("Location").value.trim();
+            const city = document.getElementById("City").value.trim();
+            if(!name || !mobile || !location || !city){
+                alert("All Fields are required!");
+                return false;
+            }
+            if (name.length < 3) {
+            alert("Name must be at least 3 characters long.");
+            return false;
+            }
+            
+            const namePattern = /^[A-Za-z\s]+$/;
+            if (!namePattern.test(name)) {
+                alert("Name can contain only letters and spaces.");
+                return false;
+            }
+            
+            if(!/^[7-9]\d{9}$/.test(mobile)){
+                alert("Invalid mobile number . It should start with 7-9 and be 10 digits");
+                return false;
+            }
+            return true;
+        }
+    </script>
+</div>
+</body>
+</html>

@@ -1,0 +1,119 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f3f3f3;
+    padding: 30px;
+    display: flex;
+    justify-content: center;
+}
+
+
+.form-container {
+    background-color: #fff8dc; 
+    padding: 30px 20px;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 800px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+
+h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #333;
+}
+
+.form-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+
+.form-input {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    gap: 10px;
+}
+
+.form-input input,
+.form-input select {
+    flex-grow:1 ;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+
+
+.radio {
+    display: flex;
+    flex-direction: row;         
+    gap: 5px;                   
+    align-items: center;
+    margin-top: 8px;
+}
+
+/* Each gender option */
+.gender {
+    display: flex;
+    align-items: center;         /* Vertically align radio and label */
+    gap: 5px;                    /* Space between radio and label */
+    font-weight: normal;
+}
+
+
+.controller {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    gap: 15px;
+}
+
+.controller button {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.controller button[type="submit"] {
+    background-color: #4CAF50;
+}
+
+.controller button[type="submit"]:hover {
+    background-color: #45a049;
+}
+
+
+.controller button[type="reset"] {
+    background-color: #f44336;
+}
+
+.controller button[type="reset"]:hover {
+    background-color: #d32f2f;
+}
+
+@media (max-width: 768px) {
+    .form-label,
+    .form-input {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .controller {
+        flex-direction: column;
+    }
+}
